@@ -36,6 +36,17 @@ public class UsersBean {
         }
     }
 
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds) {
+        LOG.info("findUsernamesByUserIds");
+        if (userIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return entityManager
+                .createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class)
+                .setParameter("userIds", userIds)
+                .getResultList();
+    }
+
     public void createUser(String username, String email, String password, Collection<String> groups) {
         LOG.info("createUser");
 
